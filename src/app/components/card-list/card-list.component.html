@@ -1,0 +1,128 @@
+<p-card header="Card Overview">
+  <p-table
+    [value]="cards"
+    [paginator]="true"
+    [rows]="10"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} cards"
+    styleClass="p-datatable-sm"
+    [globalFilterFields]="['id', 'driver', 'status']"
+    #dt
+  >
+    <ng-template #caption>
+      <div class="flex pb-3">
+        <p-iconfield class="w-full">
+          <p-inputicon class="pi pi-search" />
+          <input
+            pInputText
+            type="text"
+            (input)="onGlobalFilter(dt, $event)"
+            placeholder="Search cards..."
+            class="w-full"
+          />
+        </p-iconfield>
+      </div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="id">
+          Card ID
+          <p-sortIcon field="id" />
+        </th>
+        <th pSortableColumn="driver">
+          Driver
+          <p-sortIcon field="driver" />
+        </th>
+        <th pSortableColumn="spend">
+          Spend / Limit
+          <p-sortIcon field="spend" />
+        </th>
+        <th>Progress</th>
+        <th>Threshold</th>
+        <th pSortableColumn="status">
+          Status
+          <p-sortIcon field="status" />
+        </th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-card>
+      <tr class="cursor-pointer hover:bg-gray-50" (click)="onRowClick(card.id)">
+        <td>
+          <span class="font-semibold">{{ card.id }}</span>
+        </td>
+        <td>{{ card.driver }}</td>
+        <td>
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-sm">
+              ${{ card.spend }} / ${{ card.limit }}
+            </span>
+            <span class="text-xs" [class.text-red-600]="getSpendPercentage(card) >= 100">
+              {{ getSpendPercentage(card) }}%
+            </span>
+          </div>
+        </td>
+        <td>
+          <p-progressbar
+            [value]="getSpendPercentage(card)"
+            [showValue]="false"
+            [style]="{ height: '8px' }"
+          />
+        </td>
+        <td>
+          <span class="text-sm" [class.font-medium]="hasThreshold(card.id)">
+            {{ getThresholdInfo(card.id) }}
+          </span>
+        </td>
+        <td>
+          <div class="flex items-center gap-2">
+            <p-tag
+              [value]="card.status"
+              [severity]="getStatusSeverity(card.status)"
+            />
+            @if (isCardAtRisk(card)) {
+              <p-tag
+                value="At Risk"
+                severity="warn"
+              />
+            }
+          </div>
+        </td>
+        <td (click)="$event.stopPropagation()">
+          <div class="flex items-center gap-2">
+            @if (card.status === 'Locked') {
+              <p-button
+                icon="pi pi-unlock"
+                severity="success"
+                [text]="true"
+                size="small"
+                (onClick)="unlockCard(card.id)"
+                pTooltip="Unlock card"
+                tooltipPosition="top"
+              />
+            } @else {
+              <p-button
+                icon="pi pi-lock"
+                severity="danger"
+                [text]="true"
+                size="small"
+                (onClick)="lockCard(card.id)"
+                pTooltip="Lock card"
+                tooltipPosition="top"
+              />
+            }
+            <p-button
+              icon="pi pi-cog"
+              severity="secondary"
+              [text]="true"
+              size="small"
+              (onClick)="editThreshold(card.id)"
+              pTooltip="Configure threshold"
+              tooltipPosition="top"
+            />
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-card>

@@ -1,0 +1,47 @@
+1. Examples Folder
+* The examples folder is reference-only.
+* Do not include it in any compilation or build processes.
+* Do not modify its contents under any circumstances.
+2. Packages Folder
+* The packages folder is reserved for theming support.
+* Do not make any changes to anything inside this folder.
+3. Data Usage Rule
+* Do not use Supabase or any external backend services unless explicitly instructed.
+* Use mock data only for all features, examples, and generated code by default.
+4. Use PrimeNG Components First
+* Before building any UI, refer to the examples folder, which includes demos for: Accordion, AutoComplete, Avatar, Badge, Breadcrumb, Button, Card, Carousel, Calendar/Datepicker, CascadeSelect, Chart, CheckBox, Chip, ConfirmationDialog, ConfirmationPopup, ContextMenu, Dialog, Drawer, DynamicDialog, Galleria, Image, Inplace, InputGroup, InputMask, InputNumber, InputText, Knob, Listbox, MegaMenu, Menu, Menubar, Message, MultiSelect, OrganizationChart, Paginator, Panel, PanelMenu, Password, Popover, ProgressBar, ProgressSpinner, RadioButton, Rating, ScrollPanel, SelectButton, Select, Skeleton, Slider, SpeedDial, SplitButton, Stepper, Table, Tabs, Tag, Textarea, TieredMenu, Timeline, Toast, ToggleSwitch, Tree, TreeSelect, Upload.
+* Always prioritize using PrimeNG components before creating custom ones.
+* Only build a custom component if no suitable PrimeNG alternative exists.
+5. Dependencies & Configuration
+* The app is already configured with PrimeNG v20 and Tailwind CSS v4
+* Do not modify any configuration files (e.g., theming imports, Tailwind imports).
+* When unsure, refer to the official documentation for PrimeNG 20 and Tailwind v4.
+6. Global Styles
+* Only modify styles.scss for true global styles.
+* Do not add component-specific styles here.
+7. Styling Approach
+* Use Tailwind CSS classes first for styling/layout.
+* Only create .scss files when absolutely necessary.
+8. SCSS Restrictions
+* Do not use ::ng-deep in SCSS unless absolutely required.
+* Use Tailwind CSS and PrimeNG theming/customization options first.
+* Avoid !important in SCSS unless absolutely required.
+9. Tag Naming Convention
+* Always use lowercase tag names in templates.
+* Example: use <p-treeselect> instead of <p-treeSelect>.
+10. Component Size & Structure
+* Components should be modular and maintainable.
+* If a component exceeds 500 lines of code, break it into smaller subcomponents to enhance readability and reuse.
+11. Scope of Changes
+* When requested to make changes or fix bugs in specific components, only modify the targeted components or related files.
+* Do not modify unrelated files or refactor other parts of the codebase unless specifically asked.
+12. Color Usage Rule  
+When you need to use a custom color, prefer using one of the following predefined theme CSS variables first, as they are part of the theming system:
+* var(--p-button-primary-background)
+* var(--p-button-secondary-background)
+* var(--p-button-success-background)
+* var(--p-button-info-background)
+* var(--p-button-warn-background)
+* var(--p-button-help-background)
+* var(--p-button-danger-background)
+* var(--p-button-contrast-background)

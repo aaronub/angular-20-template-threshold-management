@@ -1,0 +1,22 @@
+<p-card>
+  <div class="flex flex-col gap-4">
+    <p class="text-sm">
+      Click the button below to simulate random spend increases (5-15%) across all active cards.
+      This will trigger alerts if any cards exceed their configured thresholds.
+    </p>
+
+    <div class="flex items-center gap-3">
+      <p-button
+        label="Simulate Spend"
+        icon="pi pi-play"
+        (onClick)="simulateSpend()"
+        [loading]="isSimulating"
+        severity="secondary"
+      />
+
+      @if (isSimulating) {
+        <span class="text-sm">Processing spend changes...</span>
+      }
+    </div>
+  </div>
+</p-card>

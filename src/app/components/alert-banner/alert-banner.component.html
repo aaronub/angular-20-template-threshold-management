@@ -1,0 +1,19 @@
+@if (activeAlert) {
+  <div class="mb-4">
+    <p-message
+      [severity]="getSeverity()"
+      [closable]="true"
+      (onClose)="dismissAlert()"
+      styleClass="w-full"
+    >
+      <ng-template #icon>
+        <i class="pi pi-exclamation-triangle text-xl"></i>
+      </ng-template>
+      <ng-template #content>
+        <div class="flex items-center justify-between w-full">
+          <span>{{ getMessage() }}</span>
+        </div>
+      </ng-template>
+    </p-message>
+  </div>
+}
